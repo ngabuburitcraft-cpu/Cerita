@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legenda Ngabuburit Craft 2025 | Premium Edition</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+        :root {
+            --bg-dark: #0a0806;
+            --paper-bg: #fdfaf3;
+            --text-main: #2b2219;
+            --text-light: #5a4b3c;
+            --gold-accent: #c9a25b;
+            --gold-hover: #e0b976;
+            --red-accent: #8b1e1e;
+            --border-color: #e3d5c1;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at center, #1a1510 0%, #000000 100%);
+            color: #fff;
+            font-family: 'Lora', serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* ANIMASI SPLASH SCREEN */
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #000; z-index: 9999; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; transition: opacity 1.5s ease-in-out;
+            cursor: pointer;
+        }
+
+        .splash-title {
+            font-family: 'Cinzel', serif; color: var(--gold-accent); font-size: clamp(2rem, 6vw, 5rem);
+            text-align: center; font-weight: 700; letter-spacing: 6px; opacity: 0;
+            animation: cinematicText 4s ease-in-out forwards; margin: 0; padding: 0 10px;
+        }
+
+        .splash-subtitle {
+            font-family: 'Cinzel', serif; color: #fff; font-size: clamp(1rem, 3vw, 2rem);
+            letter-spacing: 15px; margin-top: 15px; opacity: 0; animation: cinematicText 4s ease-in-out 0.5s forwards;
+        }
+
+        .tap-to-start {
+            position: absolute; bottom: 20%; font-family: 'Lora', serif; color: rgba(255,255,255,0.6);
+            font-size: 1.2rem; letter-spacing: 2px; animation: blink 2s infinite; opacity: 0;
+            animation-delay: 2s;
+        }
+
+        @keyframes cinematicText {
+            0% { opacity: 0; transform: scale(0.9); filter: blur(10px); }
+            20% { opacity: 1; filter: blur(0px); text-shadow: 0 0 30px rgba(201, 162, 91, 0.8); }
+            80% { opacity: 1; transform: scale(1.05); filter: blur(0px); text-shadow: 0 0 50px rgba(201, 162, 91, 0.4); }
+            100% { opacity: 0; transform: scale(1.15); filter: blur(15px); }
+        }
+
+        /* GAYA KONTEN UTAMA */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-accent); border-radius: 4px; }
+
+        .hero {
+            width: 100%; padding: 50px 20px 30px; text-align: center;
+            background: linear-gradient(to bottom, rgba(10,8,6,0.3), var(--bg-dark));
+            border-bottom: 2px solid var(--gold-accent); margin-bottom: 40px;
+        }
+
+        .hero h1 { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 5vw, 3.5rem); color: var(--gold-accent); text-shadow: 0 4px 15px rgba(201, 162, 91, 0.4); margin: 0 0 20px 0; font-weight: 700; letter-spacing: 2px; }
+        
+        .cover-img { width: 90%; max-width: 500px; border: 4px solid var(--gold-accent); border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 20px rgba(201, 162, 91, 0.2); transition: transform 0.4s ease; }
+        .cover-img:hover { transform: translateY(-5px); }
+
+        .book-wrapper {
+            width: 95%; max-width: 850px; background-color: #1a1612; padding: 20px; border: 1px solid #332b22;
+            border-radius: 12px; box-shadow: 0 25px 50px rgba(0,0,0,0.9); margin-bottom: 60px;
+        }
+
+        .controls { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid #332b22; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+
+        .btn-ui { font-family: 'Cinzel', serif; font-size: 1.1rem; font-weight: 700; background: linear-gradient(to bottom, #2b2219, #1a1510); color: var(--gold-accent); border: 1px solid var(--gold-accent); border-radius: 6px; padding: 12px 20px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; flex: 1; min-width: 120px; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.5); }
+        .btn-ui:hover:not(:disabled) { background: linear-gradient(to bottom, #3a2e22, #2b2219); color: var(--gold-hover); border-color: var(--gold-hover); box-shadow: 0 0 15px rgba(201, 162, 91, 0.3); transform: translateY(-2px); }
+        .btn-ui:disabled { border-color: #444; color: #666; background: #111; cursor: not-allowed; box-shadow: none; }
+        
+        /* Tombol Peta Spesial */
+        .btn-map { background: linear-gradient(to bottom, #103310, #0a1a0a); color: #8fce8f; border-color: #8fce8f; }
+        .btn-map:hover { background: linear-gradient(to bottom, #1a4a1a, #103310); color: #b3ffb3; border-color: #b3ffb3; }
+
+        .toc-select { font-family: 'Lora', serif; font-size: 1.1rem; padding: 10px; background: #111; color: var(--gold-accent); border: 1px solid var(--gold-accent); border-radius: 6px; outline: none; cursor: pointer; flex: 2; min-width: 200px; }
+
+        .paper { background-color: var(--paper-bg); background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); padding: 8% 10%; border-radius: 4px; box-shadow: inset 0 0 60px rgba(180, 150, 110, 0.15), 0 5px 15px rgba(0,0,0,0.5); min-height: 600px; color: var(--text-main); position: relative; }
+
+        .chapter-title { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3rem); text-align: center; color: var(--red-accent); margin-top: 0; font-weight: 700; line-height: 1.3; letter-spacing: 1px; }
+
+        .divider { text-align: center; margin: 25px 0 35px 0; display: flex; align-items: center; justify-content: center; opacity: 0.7; }
+        .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--gold-accent); margin: 0 15px; }
+        .divider span { color: var(--gold-accent); font-size: 1.2rem; transform: rotate(45deg); }
+
+        .story-content p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 22px; text-align: justify; color: var(--text-main); }
+        .story-content p:first-of-type::first-letter { float: left; font-size: 3.8rem; line-height: 0.8; padding-right: 12px; padding-top: 6px; font-family: 'Cinzel', serif; color: var(--gold-accent); font-weight: 700; }
+
+        .char { font-weight: 600; color: var(--red-accent); }
+        .char-list { list-style: none; padding: 0; margin: 30px 0; }
+        .char-list li { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+        .char-list li:last-child { border-bottom: none; }
+        .char-name { font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--text-main); font-weight: 700; display: block; margin-bottom: 8px; }
+
+        .page-number { text-align: center; font-family: 'Cinzel', serif; color: var(--text-light); margin-top: 60px; font-size: 1rem; letter-spacing: 2px; }
+
+        @keyframes fadeIn { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+        .animate-page { animation: fadeIn 0.6s ease-out; }
+
+        /* =========================================
+           STYLE MODAL (PETA & TAMAT)
+           ========================================= */
+        .btn-tamat-action {
+            display: block; margin: 40px auto 10px; background: linear-gradient(to bottom, #8b1e1e, #5a1111);
+            color: #fff; border: 2px solid var(--gold-accent); padding: 15px 50px;
+            font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: bold; letter-spacing: 3px;
+            border-radius: 8px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(139, 30, 30, 0.5), 0 0 15px rgba(201, 162, 91, 0.3) inset;
+        }
+
+        .btn-tamat-action:hover {
+            background: linear-gradient(to bottom, #a02222, #7a1515); transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(139, 30, 30, 0.8), 0 0 20px rgba(201, 162, 91, 0.6);
+        }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.95); z-index: 10001; display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.5s ease; padding: 20px;
+        }
+
+        .modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+        .modal-content {
+            background: radial-gradient(circle, #1a1510 0%, #0a0806 100%);
+            border: 2px solid var(--gold-accent); border-radius: 12px; padding: 40px; text-align: center; max-width: 650px; width: 100%;
+            transform: scale(0.9) translateY(20px); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 50px rgba(201, 162, 91, 0.2); max-height: 90vh; overflow-y: auto;
+        }
+
+        .modal-overlay.show .modal-content { transform: scale(1) translateY(0); }
+
+        /* Khusus Modal Peta */
+        .map-content { max-width: 900px; padding: 20px; background: #111; }
+        .map-img { width: 100%; height: auto; border-radius: 8px; border: 2px solid var(--gold-accent); box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+        .modal-title {
+            font-family: 'Cinzel', serif; color: var(--red-accent); font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 20px; text-shadow: 0 0 15px rgba(139, 30, 30, 0.6); letter-spacing: 2px;
+        }
+
+        .modal-text {
+            font-family: 'Lora', serif; color: #fff; font-size: 1.25rem; line-height: 1.8; 
+            margin-bottom: 30px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); text-align: center; min-height: 120px;
+        }
+
+        .cursor-blink { animation: blink 1s infinite; font-weight: bold; color: var(--gold-accent); }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .btn-close-modal {
+            background: transparent; color: var(--gold-accent); border: 1px solid var(--gold-accent);
+            padding: 10px 25px; font-family: 'Cinzel', serif; font-size: 1rem; border-radius: 4px;
+            cursor: pointer; transition: all 0.3s ease; opacity: 0; pointer-events: none; margin-top: 15px;
+        }
+        
+        .btn-close-map { opacity: 1; pointer-events: auto; margin-top: 20px; background: #2b2219; }
+
+        .btn-close-modal.show-btn { opacity: 1; pointer-events: auto; }
+        .btn-close-modal:hover { background: var(--gold-accent); color: #000; }
+
+        @media (max-width: 600px) {
+            .paper { padding: 40px 25px; } .story-content p { text-align: left; font-size: 1.1rem; }
+            .controls { flex-direction: column; padding: 12px; } .btn-ui { width: 100%; padding: 10px; margin-bottom: 5px; }
+            .toc-select { width: 100%; text-align: center; margin-bottom: 10px; } .modal-content { padding: 25px 15px; }
+            .modal-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=relaxing-mountains-rivers-streams-background-music-for-video-126231.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="typeSound" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_03e0491024.mp3?filename=keyboard-typing-5997.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="splash-screen">
+        <h1 class="splash-title">NGABUBURIT CRAFT 2025</h1>
+        <h2 class="splash-subtitle">PROJECT</h2>
+        <p class="tap-to-start">Sentuh Layar Untuk Memulai</p>
+    </div>
+
+    <div id="tamatModal" class="modal-overlay">
+        <div class="modal-content">
+            <h1 class="modal-title">NGABUBURIT CRAFT RESMI TAMAT</h1>
+            <div class="divider"><span>✦</span></div>
+            <div class="modal-text">
+                <span id="typingText"></span><span class="cursor-blink">|</span>
+            </div>
+            <button class="btn-close-modal" id="btnCloseModal" onclick="closeModal()">Tutup Pengumuman</button>
+        </div>
+    </div>
+
+    <div id="mapModal" class="modal-overlay" onclick="closeMap()">
+        <div class="modal-content map-content" onclick="event.stopPropagation()">
+            <h2 style="font-family: 'Cinzel', serif; color: var(--gold-accent); margin-top: 0;">Peta Ngabuburit Craft</h2>
+            <img src="https://cdn.phototourl.com/uploads/2026-03-08-42372581-63dd-4b19-88c0-fb386f5f15bb.png" alt="Peta Desa Ngabuburit" class="map-img">
+            <br>
+            <button class="btn-close-modal btn-close-map" onclick="closeMap()">✖ Tutup Peta</button>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>NGABUBURIT CRAFT 2025</h1>
+        <img src="https://cdn.phototourl.com/uploads/2026-03-08-f5a23f30-8606-43bf-8545-7c7b2f79e36f.png" alt="Sampul Epic" class="cover-img">
+    </div>
+
+    <div class="book-wrapper" id="bookElement">
+        <div class="controls">
+            <button class="btn-ui" id="btnPrev" onclick="navigate(-1)">◄ Sebelumnya</button>
+            <select class="toc-select" id="toc" onchange="jumpToSelected()"></select>
+            <button class="btn-ui" id="btnNext" onclick="navigate(1)">Selanjutnya ►</button>
+            <button class="btn-ui btn-map" onclick="openMap()">🗺️ LIHAT PETA</button>
+        </div>
+
+        <div class="paper" id="paperArea">
+            <h2 class="chapter-title" id="displayTitle">Memuat...</h2>
+            <div class="divider"><span>✦</span></div>
+            <div class="story-content" id="displayContent"></div>
+            <div class="page-number" id="displayPageNum"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================================
+        // SINGLE AUDIO MANAGER
+        // ==========================================================
+        const bgMusic = document.getElementById('bgMusic');
+        let userHasInteracted = false;
+
+        document.body.addEventListener('click', () => {
+            if (!userHasInteracted) {
+                userHasInteracted = true;
+                bgMusic.volume = 0.4;
+                bgMusic.play().catch(e => console.log("Menunggu interaksi user..."));
+                
+                const splash = document.getElementById("splash-screen");
+                if(splash) {
+                    splash.style.opacity = "0";
+                    setTimeout(() => splash.remove(), 1000);
+                }
+            }
+        }, { once: true });
+
+        // ==========================================================
+        // DATA CERITA (Prolog, Bab 1-49, Tamat)
+        // ==========================================================
+        const novelData = [
+            {
+                judul: "Prolog",
+                teks: `
+                    <p>Sebelum kisah panjang ini dimulai, sejarah mencatat nama-nama agung yang membentuk dan melindungi dunia Ngabuburit Craft. Mereka adalah jiwa-jiwa penggerak peradaban di dimensi yang tak terbatas ini. Berikut adalah para legenda yang namanya akan terukir abadi:</p>
+                    <ul class="char-list">
+                        <li><span class="char-name">Feron — Sang Pionir</span> Pemimpin yang lahir dari ketiadaan. Memiliki visi besar menyatukan para penjelajah.</li>
+                        <li><span class="char-name">Jackowey — Sang Arsitek Utama</span> Sahabat setia Feron. Seorang ahli bangunan dan pertahanan.</li>
+                        <li><span class="char-name">Pak Haji Agus — Sang Penjaga Kedamaian</span> Sosok dituakan yang penuh wibawa. Arsitek utama masjid agung.</li>
+                        <li><span class="char-name">Kevin — Sang Insinyur Pangan</span> Pemuda jenius yang pendiam. Menguasai sistem irigasi dan ladang.</li>
+                        <li><span class="char-name">Abdul — Sang Pemburu Bayangan</span> Mata dan telinga desa. Insting bertahan hidupnya adalah yang paling tajam.</li>
+                        <li><span class="char-name">Asmel — Sang Peretas Misteri</span> Pakar teknologi dan sandi ruang bawah tanah.</li>
+                        <li><span class="char-name">CLOVER♣️ — Sang Entitas Kuno</span> Legenda lama yang hidup mengasingkan diri menyembunyikan pusaka.</li>
+                        <li><span class="char-name">Nighdlex & Zanist — Pembawa Kehancuran</span> Ancaman terbesar yang mencoba memecah belah kedamaian.</li>
+                        <li><span class="char-name">Pasukan Setia</span> Floeey, Shéy, Vrey, Nova, Keymaker, dan Yanto Kepeleset. Mereka adalah pilar kekuatan harian desa.</li>
+                    </ul>
+                    <p>Kini, Anda telah mengenal mereka. Baliklah halaman ini, dan mari kita saksikan bagaimana legenda mereka dimulai di titik paling awal dunia ini.</p>
+                `
+            },
+            { judul: "Bab 1: Fajar di Titik Nol", teks: `<p>Cahaya matahari pertama perlahan merayap naik dari ufuk timur, mengusir kabut yang menyelimuti dunia. Di sebuah padang rumput yang luas, <span class="char">Feron</span> membuka matanya. Angin berhembus pelan, menggoyangkan dedaunan pohon ek di sekitarnya.</p><p>Terdengar suara ketukan keras dari arah timur. <span class="char">Feron</span> menoleh dan melihat <span class="char">Jackowey</span>. "Matahari tidak akan menunggu kita," ucap Jackowey memecah keheningan. "Kalau kita tidak membuat tempat berlindung sekarang, malam nanti akan sangat panjang."</p><p>Hari itu, di bawah bayang-bayang gunung yang menjulang tinggi, mereka meletakkan pondasi pertama. Mereka tidak tahu bahwa dari langkah sederhana itu, sebuah legenda besar bernama Ngabuburit Craft akan segera lahir.</p>` }
+        ];
+
+        // Generator Bab 2-49
+        const locations = ["Gurun Pasir Tak Berujung", "Lembah Jamur Raksasa", "Reruntuhan Kuil Bawah Laut", "Kota Kuno di Kedalaman Bumi", "Pegunungan Tanah Liat", "Hutan Bakau Misterius"];
+        const conflicts = ["disergap oleh sekelompok penyihir kelam", "terjebak dalam labirin ilusi", "berhadapan dengan penjaga buta raksasa", "harus menetralkan racun kutukan", "berpacu dengan waktu sebelum gerhana tiba"];
+        const resolutions = ["berkat kecerdikan Asmel memecahkan pola serangan", "karena tembakan jitu dari Abdul di saat kritis", "berkat ketangguhan perisai baja Jackowey", "karena mantra penyembuhan dari pusaka CLOVER♣️", "karena formasi tempur dadakan dari Yanto dan Shéy"];
+
+        for (let i = 2; i <= 49; i++) {
+            let loc = locations[i % locations.length]; let conf = conflicts[i % conflicts.length]; let res = resolutions[i % resolutions.length];
+            
+            novelData.push({
+                judul: `Bab ${i}: Ujian di ${loc}`,
+                teks: `<p>Catatan perjalanan ke-${i} menunjukkan bahwa ujian semakin berat. Tim penjelajah kini telah mencapai kawasan ${loc}. Di tempat sunyi inilah <span class="char">Feron</span> menyadari satu hal: sekuat apa pun pedang dan zirah mereka, tanpa kepercayaan penuh antar kawan, mereka tidak akan bisa bertahan lama.</p><p>Tidak lama setelah beristirahat, serangan mendadak terjadi. Mereka terpaksa ${conf}. Tanah berguncang hebat, meluluhlantakkan garis pertahanan yang baru saja mereka bangun.</p><p>Di detik-detik terakhir ketika keputusasaan mulai merayap, sebuah keajaiban muncul. Mereka berhasil membalikkan keadaan ${res}. Ini adalah langkah maju menuju pertarungan pamungkas yang sesungguhnya.</p>`
+            });
+        }
+
+        // HALAMAN 50 (TAMAT)
+        novelData.push({
+            judul: "Bab Akhir: Matahari Terbenam",
+            teks: `
+                <p>Matahari terbenam perlahan di ufuk barat Ngabuburit Craft, melukis langit dengan semburat jingga keemasan yang luar biasa indah. Angin berhembus sangat lembut, dan tidak ada lagi suara pedang yang berdenting atau rintihan monster di kejauhan. Seluruh pahlawan yang tersisa berdiri berdampingan di puncak bukit tertinggi.</p>
+                <p>Kegelapan telah sirna. Persahabatan mereka telah menang. Namun, seperti semua hal indah di alam semesta ini, setiap petualangan harus memiliki garis akhir. Legenda yang mereka ukir kini akan tidur dan abadi di setiap jengkal tanah dunia ini.</p>
+                
+                <div style="text-align: center; margin-top: 55px; padding: 40px 20px; background: linear-gradient(135deg, #faf5eb 0%, #f0e6d2 100%); border: 1px solid var(--gold-accent); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1), inset 0 0 20px rgba(201, 162, 91, 0.2); position: relative;">
+                    <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); color: var(--gold-accent); font-size: 1.5rem;">✦ ✧ ✦</div>
+                    <p style="font-size: clamp(1.1rem, 4vw, 1.4rem); font-style: italic; color: var(--text-light); margin-top: 20px; font-family: 'Lora', serif; line-height: 1.8;">"Senang bisa bertemu, berjuang, dan berbagi kenangan<br>dengan kalian semua di dunia ini..."</p>
+                    
+                    <button class="btn-tamat-action" onclick="showTamatAnimation()">TAMAT</button>
+                    
+                    <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); color: var(--gold-accent); font-size: 1.2rem;">~ • ~</div>
+                </div>
+            `
+        });
+
+        // ==========================================================
+        // NAVIGASI & RENDER HALAMAN
+        // ==========================================================
+        let currentPageIndex = 0;
+        const totalPages = novelData.length;
+        const tocSelect = document.getElementById('toc');
+        
+        novelData.forEach((bab, index) => {
+            let option = document.createElement('option');
+            option.value = index;
+            let menuText = index === 0 ? "Prolog: Catatan Awal" : `Halaman ${index} - ${bab.judul.split(':')[0]}`;
+            if(index === totalPages - 1) menuText = "Halaman Akhir - Tamat";
+            option.text = menuText; tocSelect.appendChild(option);
+        });
+
+        function renderPage() {
+            const paperArea = document.getElementById('paperArea');
+            paperArea.classList.remove('animate-page'); void paperArea.offsetWidth; paperArea.classList.add('animate-page');
+            document.getElementById('displayTitle').innerHTML = novelData[currentPageIndex].judul;
+            document.getElementById('displayContent').innerHTML = novelData[currentPageIndex].teks;
+            document.getElementById('displayPageNum').innerText = currentPageIndex === 0 ? "— Prolog —" : `— Halaman ${currentPageIndex} —`;
+            tocSelect.value = currentPageIndex;
+            document.getElementById('btnPrev').disabled = (currentPageIndex === 0);
+            document.getElementById('btnNext').disabled = (currentPageIndex === totalPages - 1);
+        }
+
+        function navigate(direction) {
+            let newIndex = currentPageIndex + direction;
+            if (newIndex >= 0 && newIndex < totalPages) {
+                currentPageIndex = newIndex; renderPage();
+                document.getElementById('bookElement').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function jumpToSelected() {
+            currentPageIndex = parseInt(tocSelect.value); renderPage();
+            document.getElementById('bookElement').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ==========================================================
+        // MODAL PETA LOGIC
+        // ==========================================================
+        function openMap() {
+            document.getElementById('mapModal').classList.add('show');
+        }
+        function closeMap() {
+            document.getElementById('mapModal').classList.remove('show');
+        }
+
+        // ==========================================================
+        // LOGIKA EFEK MESIN TIK & AUDIO (TAMAT)
+        // ==========================================================
+        const typingElement = document.getElementById('typingText');
+        const btnCloseModal = document.getElementById('btnCloseModal');
+        const typeSound = document.getElementById('typeSound');
+        
+        const pesanTamat = "Server masih aktif tapi admin akan membuat project server yang lebih bagus lagi dan akan ada bocoran dari owner.\n\nMohon bersabar dan mohon maaf atas ketidaknyamanannya.";
+        let typingTimer; let typeIndex = 0;
+
+        function showTamatAnimation() {
+            document.getElementById('tamatModal').classList.add('show');
+            // Volume musik background dikecilkan agar fokus ke pengumuman
+            bgMusic.volume = 0.1; 
+
+            typingElement.innerHTML = ""; typeIndex = 0; btnCloseModal.classList.remove('show-btn');
+            clearTimeout(typingTimer); 
+            
+            // Jeda 1 detik, lalu mulai ngetik dan mainkan suara keyboard
+            setTimeout(() => {
+                typeSound.volume = 1.0;
+                typeSound.play().catch(e => console.log("Audio diblokir"));
+                typeWriter();
+            }, 1000);
+        }
+
+        function typeWriter() {
+            if (typeIndex < pesanTamat.length) {
+                let char = pesanTamat.charAt(typeIndex);
+                if(char === '\n') { typingElement.innerHTML += "<br>"; } 
+                else { typingElement.innerHTML += char; }
+                
+                typeIndex++;
+                let speed = Math.floor(Math.random() * 40) + 40; // kecepatan bervariasi
+                typingTimer = setTimeout(typeWriter, speed);
+            } else {
+                // Selesai ngetik, matikan suara keyboard & munculkan tombol tutup
+                typeSound.pause();
+                typeSound.currentTime = 0;
+                btnCloseModal.classList.add('show-btn');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('tamatModal').classList.remove('show');
+            
+            // Matikan suara ketikan (jika user menutup sebelum teks selesai)
+            typeSound.pause();
+            typeSound.currentTime = 0;
+            clearTimeout(typingTimer); 
+            
+            // Kembalikan ke volume musik normal
+            bgMusic.volume = 0.4; 
+        }
+
+        renderPage();
+    </script>
+</body>
+</html>
